@@ -1,7 +1,7 @@
 {
   "name": "magnetic-north-pole",
   "title": "Magnetic North Pole Location by Year since 1900",
-  "description": "The magnetic north pole has moved further since 1990 than in the 90 years before, leaving Arctic Canada and crossing towards Siberia. Position of the magnetic north and south poles every year from 1900 to 2030, with how far each moved.",
+  "description": "The magnetic north pole has moved further since 1990 than in the 90 years before, leaving Arctic Canada and crossing towards Siberia. Position of the magnetic north and south poles every year since 1900, with how far each moved and a forecast to 2030.",
   "keywords": [
     "magnetic north pole location",
     "magnetic north pole movement",
@@ -25,6 +25,7 @@
       "path": "https://doi.org/10.5281/zenodo.14218973"
     }
   ],
+  "status": "enriched",
   "upkeep": {
     "mode": "frozen",
     "snapshot": "2026-12-23"
@@ -350,6 +351,5 @@
         ]
       }
     }
-  ],
-  "status": "enriched"
+  ]
 }

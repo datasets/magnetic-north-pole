@@ -2,7 +2,7 @@ The magnetic north pole has moved about 1,640 km since 1990, further than in the
 
 ## What stands out
 
-- **It sat in Arctic Canada for most of the last century.** In 1900 the magnetic north pole was 2,200 km from the North Pole, beside Canada's Boothia Peninsula. By 1990 it had drifted 900 km.
+- **It sat in Arctic Canada for most of the last century.** In 1900 the magnetic north pole was 2,200 km from the North Pole, on Canada's Boothia Peninsula. By 1990 it had drifted 900 km.
 - **Then it sped up.** It moved about 70 km in the 1960s and 540 km in the 2000s, passing 50 km a year. It has since slowed to about 35 km a year.
 - **It crossed the 180° line in 2017.** The pole now lies on the Siberian side of the Arctic Ocean, about 500 km from the North Pole and moving away from it.
 - **The magnetic south pole is out at sea.** It left the coast of Antarctica around 1960 and is now 2,900 km from the South Pole, moving only about 9 km a year.
@@ -18,13 +18,13 @@ The magnetic north pole has moved about 1,640 km since 1990, further than in the
 
 ## How it was made
 
-We calculated the positions from the International Geomagnetic Reference Field, the standard model of the Earth's magnetic field that scientists fit to satellite, observatory and survey measurements. The model has a snapshot every five years, and years in between are on a straight line between two snapshots, so compare speeds over five years or more, not from one year to the next. The results match the British Geological Survey's table for the five-year dates.
+We calculated the positions from the International Geomagnetic Reference Field, the standard model of the Earth's magnetic field that scientists fit to satellite, observatory and survey measurements. The model has a snapshot every five years, and years in between are on a straight line between two snapshots, so compare speeds over five years or more, not from one year to the next. The results match the British Geological Survey's table for the five-year dates to about 0.01 degrees of latitude, except north 1995 and south 2005, where ours agree with Kyoto University's table instead.
 
 ## Caveats
 
 - These are positions from a model, not from expeditions. The pole can be tens of kilometres away from a position measured on the ice, and it also wanders by many kilometres in a single day when the Sun is active.
 - Positions before satellites, and before the 1950s in particular, are less certain.
-- The forecast carries the 2025 rate of change forward. It will be replaced when the next model comes out, expected around the end of 2029.
+- The forecast from 2026 carries the 2025 rate of change forward. Positions for 2021 to 2025 may also shift a little when the next model comes out, expected around the end of 2029.
 
 ## Source and licence
 
