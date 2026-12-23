@@ -1,0 +1,355 @@
+{
+  "name": "magnetic-north-pole",
+  "title": "Magnetic North Pole Location by Year since 1900",
+  "description": "The magnetic north pole has moved further since 1990 than in the 90 years before, leaving Arctic Canada and crossing towards Siberia. Position of the magnetic north and south poles every year from 1900 to 2030, with how far each moved.",
+  "keywords": [
+    "magnetic north pole location",
+    "magnetic north pole movement",
+    "magnetic pole coordinates by year",
+    "where is magnetic north",
+    "magnetic south pole location",
+    "geomagnetic pole",
+    "pole shift data",
+    "true north vs magnetic north"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0",
+      "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "International Association of Geomagnetism and Aeronomy, International Geomagnetic Reference Field (IGRF-14)",
+      "path": "https://doi.org/10.5281/zenodo.14218973"
+    }
+  ],
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-12-23"
+  },
+  "resources": [
+    {
+      "name": "magnetic-poles",
+      "path": "data/magnetic-poles.csv",
+      "title": "Magnetic north and south pole positions each year, 1900 to 2030",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year",
+          "pole"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Year. Positions are for 1 January."
+          },
+          {
+            "name": "pole",
+            "type": "string",
+            "description": "north or south.",
+            "constraints": {
+              "enum": [
+                "north",
+                "south"
+              ]
+            }
+          },
+          {
+            "name": "latitude",
+            "type": "number",
+            "description": "Latitude of the magnetic pole in degrees, south negative. The magnetic pole is where a compass needle would point straight down (north) or straight up (south)."
+          },
+          {
+            "name": "longitude",
+            "type": "number",
+            "description": "Longitude of the magnetic pole in degrees, west negative."
+          },
+          {
+            "name": "distance_from_geographic_pole_km",
+            "type": "integer",
+            "description": "Kilometres along the surface from the magnetic pole to the geographic North or South Pole."
+          },
+          {
+            "name": "moved_since_last_year_km",
+            "type": "number",
+            "description": "Kilometres the magnetic pole moved since 1 January of the year before. Blank for 1900."
+          },
+          {
+            "name": "geomagnetic_pole_latitude",
+            "type": "number",
+            "description": "Latitude of the geomagnetic pole in degrees: where the axis of the bar magnet that best matches the Earth's field meets the surface. The northern lights are centred on it."
+          },
+          {
+            "name": "geomagnetic_pole_longitude",
+            "type": "number",
+            "description": "Longitude of the geomagnetic pole in degrees, west negative."
+          },
+          {
+            "name": "basis",
+            "type": "string",
+            "description": "model for years up to 2025; forecast for 2026 to 2030, which carry the 2025 rate of change forward.",
+            "constraints": {
+              "enum": [
+                "model",
+                "forecast"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "distance-from-north-pole",
+      "title": "The magnetic north pole was 2,200 km from the North Pole in 1900 and 380 km away in 2018",
+      "description": "Distance between the magnetic north pole and the geographic North Pole. The two were closest in 2018. Now the magnetic pole is on the Siberian side and moving away again.",
+      "resources": [
+        "magnetic-poles"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 320,
+        "transform": [
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "filter": "datum.pole == 'north' && datum.yr <= 2026"
+          },
+          {
+            "calculate": "toNumber(datum.distance_from_geographic_pole_km)",
+            "as": "km"
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "yr",
+            "type": "quantitative",
+            "axis": {
+              "title": null,
+              "format": "d",
+              "tickCount": 7,
+              "grid": false
+            },
+            "scale": {
+              "domain": [
+                1900,
+                2030
+              ],
+              "nice": false
+            }
+          },
+          "y": {
+            "field": "km",
+            "type": "quantitative",
+            "axis": {
+              "title": "Kilometres from the North Pole",
+              "format": ",d",
+              "tickCount": 5
+            },
+            "scale": {
+              "domain": [
+                0,
+                2500
+              ]
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "area",
+              "color": "#111827",
+              "opacity": 0.06
+            }
+          },
+          {
+            "mark": {
+              "type": "line",
+              "color": "#111827",
+              "strokeWidth": 2.5
+            },
+            "encoding": {
+              "tooltip": [
+                {
+                  "field": "yr",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "km",
+                  "title": "Kilometres from the North Pole",
+                  "format": ",d"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr == 2018"
+              }
+            ],
+            "mark": {
+              "type": "point",
+              "filled": true,
+              "size": 60,
+              "color": "#111827",
+              "opacity": 1
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr == 2018"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "right",
+              "dx": -10,
+              "dy": 4,
+              "fontSize": 13,
+              "color": "#111827"
+            },
+            "encoding": {
+              "text": {
+                "value": "380 km in 2018"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr == 1900"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 6,
+              "dy": -12,
+              "fontSize": 13,
+              "color": "#111827"
+            },
+            "encoding": {
+              "text": {
+                "value": "2,200 km in 1900"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "movement-per-decade",
+      "title": "The magnetic north pole moved 540 km in the 2000s and 70 km in the 1960s",
+      "description": "Kilometres the magnetic north pole moved in each full decade. It sped up in the 1990s, passed 50 km a year in the 2000s and has slowed to about 35 km a year.",
+      "resources": [
+        "magnetic-poles"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 300,
+        "transform": [
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "filter": "datum.pole == 'north' && datum.yr > 1900 && datum.yr <= 2020"
+          },
+          {
+            "calculate": "toNumber(datum.moved_since_last_year_km)",
+            "as": "km"
+          },
+          {
+            "calculate": "floor((datum.yr - 1) / 10) * 10 + 's'",
+            "as": "decade"
+          },
+          {
+            "aggregate": [
+              {
+                "op": "sum",
+                "field": "km",
+                "as": "total"
+              }
+            ],
+            "groupby": [
+              "decade"
+            ]
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "decade",
+            "type": "ordinal",
+            "axis": {
+              "title": null,
+              "labelAngle": 0
+            }
+          },
+          "y": {
+            "field": "total",
+            "type": "quantitative",
+            "axis": {
+              "title": "Kilometres moved in the decade",
+              "format": ",d",
+              "tickCount": 6
+            },
+            "scale": {
+              "domain": [
+                0,
+                600
+              ]
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "bar",
+              "color": "#111827"
+            },
+            "encoding": {
+              "tooltip": [
+                {
+                  "field": "decade",
+                  "title": "Decade"
+                },
+                {
+                  "field": "total",
+                  "title": "Kilometres moved",
+                  "format": ",.0f"
+                }
+              ]
+            }
+          },
+          {
+            "mark": {
+              "type": "text",
+              "dy": -8,
+              "fontSize": 12,
+              "color": "#111827"
+            },
+            "encoding": {
+              "text": {
+                "field": "total",
+                "format": ",.0f"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "status": "enriched"
+}
